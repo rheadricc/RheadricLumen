@@ -2,7 +2,7 @@
 
 <img src="docs/logo.png" width="96" alt="Rheadric Lumen logo">
 
-# Rheadric Lumen v2.1.3-alpha
+# Rheadric Lumen v2.1.4-alpha
 
 **All the lighting and fans in your PC, from one window.**
 
@@ -11,7 +11,7 @@ live sensors and an FPS overlay on top of your game. One small native app instea
 
 **English** · [Türkçe](#turkce)
 
-<a href="https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.3-alpha/Rheadric-Lumen-v2.1.3-alpha-setup.exe"><img height="40" alt="Download Rheadric Lumen 2.1.3-alpha for Windows" src="https://img.shields.io/badge/Download-v2.1.3--alpha%20%7C%20Windows%2010%20%2F%2011-2ea44f?style=for-the-badge"></a>
+<a href="https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-setup.exe"><img height="40" alt="Download Rheadric Lumen 2.1.4-alpha for Windows" src="https://img.shields.io/badge/Download-v2.1.4--alpha%20%7C%20Windows%2010%20%2F%2011-2ea44f?style=for-the-badge"></a>
 
 ![No install](https://img.shields.io/badge/install-none%20needed-lightgrey?style=flat-square)
 ![No .NET needed](https://img.shields.io/badge/.NET%20runtime-not%20needed-lightgrey?style=flat-square)
@@ -35,14 +35,14 @@ live sensors and an FPS overlay on top of your game. One small native app instea
 ## Download
 
 **Recommended: the setup.** The green **Download** button above gives
-[`Rheadric-Lumen-v2.1.3-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.3-alpha/Rheadric-Lumen-v2.1.3-alpha-setup.exe).
+[`Rheadric-Lumen-v2.1.4-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-setup.exe).
 Run it and click through: it installs for your Windows user only (no admin prompt) into
 `%LOCALAPPDATA%\Programs\Rheadric Lumen`, adds a Start menu entry, offers a desktop shortcut on its last page and puts
 an uninstaller under *Settings → Apps*.
 
 **Portable, without installing:** the program is also right here in this repository, `RheadricLumen.exe` plus the three
 DLLs next to it (the renderer: `libSkiaSharp.dll`, `libHarfBuzzSharp.dll`, `av_libglesv2.dll`). Get them as
-[`Rheadric-Lumen-v2.1.3-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.3-alpha/Rheadric-Lumen-v2.1.3-alpha-win64.zip) (~17.1 MB)
+[`Rheadric-Lumen-v2.1.4-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-win64.zip) (~17.1 MB)
 or with the green **`<> Code`** button at the top of this page → **Download ZIP**. **Extract it** (right-click →
 *Extract All…*), move the **Rheadric Lumen** folder somewhere permanent and double-click `RheadricLumen.exe`. Keep the
 four files together.
@@ -121,6 +121,7 @@ in one window: pick the devices, pick a color or an effect, set the fans, and ke
 | 🌍 **English / Türkçe** | Starts in English; **Settings → Language** switches the whole interface at once, tray menu and overlay included |
 | ⬇️ **Updates** | Looks for a new version once a day; the green button at the top right installs it in one click and your settings stay |
 | 📦 **Move your settings** | **Settings → Move your settings → Export** puts colors, profiles, favorites, fan settings and the overlay in one file; **Import** on the new PC brings them back |
+| 🔔 **Notifications** | The bell at the top right keeps the last 20 messages for a week, so a warning that closed too fast can still be read; the red number counts unread warnings |
 | 🐞 **Report a bug** | The bug icon at the top right sends what went wrong straight to the developer, with the hardware and recent logs if you want |
 | 🔒 **Private** | No account, no ads. Anonymous diagnostics you can read first and turn off any time ([Privacy](#privacy)) |
 
@@ -471,14 +472,14 @@ oyunun üstünde canlı sensör ve FPS paneli. Bir yığın üretici programı y
 ## İndir
 
 **Önerilen: kurulum paketi.** Yukarıdaki yeşil **Download** düğmesi
-[`Rheadric-Lumen-v2.1.3-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.3-alpha/Rheadric-Lumen-v2.1.3-alpha-setup.exe)'yi
+[`Rheadric-Lumen-v2.1.4-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-setup.exe)'yi
 indirir. Çalıştırıp ilerle: yalnızca senin Windows kullanıcın için kurar (yönetici izni istemez),
 `%LOCALAPPDATA%\Programs\Rheadric Lumen`'e; Başlat menüsüne ekler, son sayfada masaüstü kısayolu önerir ve
 *Ayarlar → Uygulamalar*'a kaldırıcı koyar.
 
 **Kurmadan, taşınabilir:** program bu reponun içinde de duruyor: `RheadricLumen.exe` ve yanındaki üç DLL (çizim motoru:
 `libSkiaSharp.dll`, `libHarfBuzzSharp.dll`, `av_libglesv2.dll`). Bunları
-[`Rheadric-Lumen-v2.1.3-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.3-alpha/Rheadric-Lumen-v2.1.3-alpha-win64.zip) (~17.1 MB)
+[`Rheadric-Lumen-v2.1.4-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-win64.zip) (~17.1 MB)
 olarak ya da sayfanın üstündeki yeşil **`<> Code`** düğmesi → **Download ZIP** ile al. **Zip'i çıkar** (sağ tık →
 *Tümünü Ayıkla…*), **Rheadric Lumen** klasörünü kalıcı bir yere taşı ve `RheadricLumen.exe`'ye çift tıkla. Dört dosyayı
 birlikte tut.
@@ -561,6 +562,7 @@ renk ya da efekt ver, fanları ayarla, oyundayken sensörlere göz at.
 | 🌍 **English / Türkçe** | İlk kurulumda İngilizce açılır; **Ayarlar → Dil** bütün arayüzü, tepsi menüsü ve overlay dahil, anında değiştirir |
 | ⬇️ **Güncellemeler** | Günde bir kez yeni sürüme bakar; sağ üstteki yeşil düğme tek tıkla kurar, ayarların kalır |
 | 📦 **Ayarlarını taşı** | **Ayarlar → Ayarlarını taşı → Dışa aktar** renkleri, profilleri, favorileri, fan ayarlarını ve overlay'i tek dosyaya koyar; yeni bilgisayarda **İçe aktar** hepsini geri getirir |
+| 🔔 **Bildirimler** | Sağ üstteki zil son 20 bildirimi bir hafta tutar; çabuk kapanan bir uyarıyı sonradan okuyabilirsin, kırmızı sayı okunmamış uyarıları gösterir |
 | 🐞 **Hata bildir** | Sağ üstteki böcek simgesi neyin ters gittiğini doğrudan geliştiriciye gönderir; istersen donanım bilgisi ve son kayıtlarla |
 | 🔒 **Gizli** | Hesap yok, reklam yok. Önce okuyabileceğin, istediğin zaman kapatabileceğin anonim tanılama ([Gizlilik](#tr-gizlilik)) |
 
