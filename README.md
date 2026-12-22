@@ -2,23 +2,23 @@
 
 <img src="docs/logo.png" width="96" alt="Rheadric Lumen logo">
 
-# Rheadric Lumen v2.1.4-alpha
+# Rheadric Lumen v2.2.0-alpha
 
 **All the lighting and fans in your PC, from one window.**
 
 Graphics card, keyboard, mouse, motherboard and RAM lighting · GPU fans, CPU fan, pump and case fans ·
-live sensors and an FPS overlay on top of your game. One small native app instead of a stack of vendor tools.
+live sensors, an FPS overlay on top of your game, and a plan to free disk space. One small native app instead of a stack of vendor tools.
 
 **English** · [Türkçe](#turkce)
 
-<a href="https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-setup.exe"><img height="40" alt="Download Rheadric Lumen 2.1.4-alpha for Windows" src="https://img.shields.io/badge/Download-v2.1.4--alpha%20%7C%20Windows%2010%20%2F%2011-2ea44f?style=for-the-badge"></a>
+<a href="https://github.com/rheadricc/RheadricLumen/releases/download/v2.2.0-alpha/Rheadric-Lumen-v2.2.0-alpha-setup.exe"><img height="40" alt="Download Rheadric Lumen 2.2.0-alpha for Windows" src="https://img.shields.io/badge/Download-v2.2.0--alpha%20%7C%20Windows%2010%20%2F%2011-2ea44f?style=for-the-badge"></a>
 
 ![No install](https://img.shields.io/badge/install-none%20needed-lightgrey?style=flat-square)
 ![No .NET needed](https://img.shields.io/badge/.NET%20runtime-not%20needed-lightgrey?style=flat-square)
 ![No account](https://img.shields.io/badge/account-not%20needed-lightgrey?style=flat-square)
 ![English and Turkish](https://img.shields.io/badge/language-English%20%7C%20T%C3%BCrk%C3%A7e-lightgrey?style=flat-square)
 
-![Light page: one color for every device](docs/screenshots/en/light.png)
+![Home page: temperatures, fan mode, free space, last game and lights](docs/screenshots/en/home.png)
 
 </div>
 
@@ -35,14 +35,14 @@ live sensors and an FPS overlay on top of your game. One small native app instea
 ## Download
 
 **Recommended: the setup.** The green **Download** button above gives
-[`Rheadric-Lumen-v2.1.4-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-setup.exe).
+[`Rheadric-Lumen-v2.2.0-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.2.0-alpha/Rheadric-Lumen-v2.2.0-alpha-setup.exe).
 Run it and click through: it installs for your Windows user only (no admin prompt) into
 `%LOCALAPPDATA%\Programs\Rheadric Lumen`, adds a Start menu entry, offers a desktop shortcut on its last page and puts
 an uninstaller under *Settings → Apps*.
 
 **Portable, without installing:** the program is also right here in this repository, `RheadricLumen.exe` plus the three
 DLLs next to it (the renderer: `libSkiaSharp.dll`, `libHarfBuzzSharp.dll`, `av_libglesv2.dll`). Get them as
-[`Rheadric-Lumen-v2.1.4-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-win64.zip) (~17.1 MB)
+[`Rheadric-Lumen-v2.2.0-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.2.0-alpha/Rheadric-Lumen-v2.2.0-alpha-win64.zip) (~19.2 MB)
 or with the green **`<> Code`** button at the top of this page → **Download ZIP**. **Extract it** (right-click →
 *Extract All…*), move the **Rheadric Lumen** folder somewhere permanent and double-click `RheadricLumen.exe`. Keep the
 four files together.
@@ -68,7 +68,7 @@ Both are the same program and update themselves the same way. Older versions and
 | **Windows 10 or 11, 64-bit** | Required. |
 | **Nothing else for the app itself** | No installer, no .NET runtime, no Visual C++ redistributable: it's a native Windows program. |
 | **NVIDIA graphics driver** | For the graphics card's lighting, GPU fans and GPU readings. Any recent GeForce driver. |
-| **[PawnIO](https://pawnio.eu)** *(free, signed driver, optional)* | Only for **RAM lighting**, **motherboard fans** and **CPU / RAM temperatures**. On PCs that need it the app offers to install it on first start (or **Settings → PawnIO driver**): it downloads the official installer from its author's GitHub and checks it first. By hand: [PawnIO_setup.exe](https://github.com/namazso/PawnIO.Setup/releases/latest). It's the same driver OpenRGB and LibreHardwareMonitor use. |
+| **[PawnIO](https://pawnio.eu)** *(free, signed driver, optional)* | Only for **RAM lighting**, **motherboard fans**, **CPU / RAM temperatures** and the **hot spot of RTX 50 cards**. On PCs that need it the app offers to install it on first start (or **Settings → PawnIO driver**): it downloads the official installer from its author's GitHub and checks it first. By hand: [PawnIO_setup.exe](https://github.com/namazso/PawnIO.Setup/releases/latest). It's the same driver OpenRGB and LibreHardwareMonitor use. |
 | **SteelSeries GG** *(optional)* | Only for SteelSeries mouse lighting; it must be running. |
 | **Razer Synapse** *(optional)* | Only for Razer lighting (its Chroma part); it must be running. |
 
@@ -86,6 +86,10 @@ without it.
 Each part of your PC usually comes with its own app: the graphics card with one, the keyboard with another, the
 motherboard with a third, and the fans with their BIOS. Rheadric Lumen talks to the hardware directly and puts it all
 in one window: pick the devices, pick a color or an effect, set the fans, and keep an eye on the sensors in game.
+It opens on the **Home** page: temperatures, fan mode, room left on the drives, your last game and the lights, with
+anything that needs a look at the top.
+
+Parts marked *experimental* are new and tested on few PCs so far: tell us how they went with the bug icon.
 
 ### Lighting
 
@@ -103,15 +107,28 @@ in one window: pick the devices, pick a color or an effect, set the fans, and ke
 |---|---|
 | 🌀 **Graphics card fans** | Auto (driver), Fixed % or a drag-to-edit temperature curve, with live RPM. **0 dB**: below a temperature you set the fans are handed back to the driver, the only one that can stop them |
 | 🌬️ **Motherboard fans** | CPU fan, pump and every system fan header, **each on its own**: Auto (BIOS), Fixed % or a curve that follows the CPU, the GPU or whichever is hotter. Copy one header's setting to all case fans; live RPM and board temperatures |
-| 🛡️ **Safety first** | 100 % above GPU 85 °C / CPU 95 °C or if a temperature can't be read. Never below 20 % (case), 25 % (CPU fan) or 50 % (pump). A fan that reads 0 RPM for 5 s goes back to the BIOS. Every fan goes back to the driver / BIOS when you pick Auto, quit, or the app crashes |
+| 🧠 **Smart fan** (experimental) | Learns from the games you play and gives each one its own curve for the graphics card and the CPU fan. **Cool / Balanced / Quiet** moves the graphics card, CPU and case fans together, from the Home page |
+| 📏 **Case fan measurement** (experimental) | Finds the lowest speed each case fan really turns at. A fan that stops and starts again by itself can rest at **0 dB** below a temperature you set |
+| 🛡️ **Safety first** | 100 % above GPU 85 °C / CPU 95 °C or if a temperature can't be read. Never below 20 % (case; a measured fan: its own lowest speed), 25 % (CPU fan) or 50 % (pump). A fan that reads 0 RPM for 5 s goes back to the BIOS, unless it is resting at 0 dB. Every fan goes back to the driver / BIOS when you pick Auto, quit, or the app crashes |
 
 ### Sensors and overlay
 
 | | |
 |---|---|
-| 📈 **Telemetry** | GPU temperature, load, power, fan, clocks and VRAM; CPU load and clock, RAM use. CPU (AMD Ryzen) and DDR5 temperatures, read only |
-| 🖥️ **Sensor overlay** | A panel on top of your game and every window: pick from 15 readings; rows, columns or a horizontal / vertical strip; opacity, background, size. **Any monitor:** pick the screen on a map, use one of 8 fixed spots or **drag it** anywhere; it snaps to the margins and the middle. Clicks pass through it; temperatures turn amber / red near their limits. **Ctrl+Alt+O** shows and hides it |
+| 📈 **Telemetry** | GPU temperature with its hot spot (RTX 20 and later), load, power, fan, clocks and VRAM; CPU load, clock and package power, RAM use, network and disk activity. CPU (AMD Ryzen) and DDR5 temperatures, read only |
+| 🏁 **Game sessions** | When a game you played for at least 3 minutes ends, its average FPS, 1 % low, highest temperatures and time are kept; the last 12 are on the Telemetry page |
+| 🎯 **FPS cap** (experimental) | When a game makes more frames than your monitor shows, the app offers a cap just under its refresh rate, set in the NVIDIA driver for that game: less heat, less noise |
+| 🖥️ **Sensor overlay** | A panel on top of your game and every window: pick from 17 readings; rows, columns or a horizontal / vertical strip; opacity, background, size. **Any monitor:** pick the screen on a map, use one of 8 fixed spots or **drag it** anywhere; it snaps to the margins and the middle. Clicks pass through it; temperatures turn amber / red near their limits. **Ctrl+Alt+O** shows and hides it |
 | 🎮 **FPS** | Frame rate, 1 % low and frame time of the game in front, read from the same Windows events PresentMon uses. Add them to the sensor panel or show a separate **FPS panel** with its own spot and look |
+
+### Disk and memory
+
+| | |
+|---|---|
+| 💽 **Plan to free space** | Adds up what could be freed, line by line: games to compress, caches, leftovers in Downloads, games you haven't opened for months. A map shows what fills the drive. The scan only reads; nothing is deleted without you |
+| 🗜️ **Compress games** (experimental) | Makes a game smaller with Windows' own compression, without deleting anything: it opens from the same place and can be put back any time. Games you're done with can be uninstalled through their launcher; Lumen then lists what the game left behind (logs, caches, settings in the registry) and cleans what you tick. Folders that may hold your saves are never ticked for you |
+| 🧹 **Safe cleaning** | Empties caches Windows and programs rebuild by themselves; files in use are skipped and every deleted file is written to a log |
+| 🧮 **Memory** | Gives back memory background programs hold but don't use, and shows how much your browsers and web apps take |
 
 ### Everyday
 
@@ -121,13 +138,24 @@ in one window: pick the devices, pick a color or an effect, set the fans, and ke
 | 🌍 **English / Türkçe** | Starts in English; **Settings → Language** switches the whole interface at once, tray menu and overlay included |
 | ⬇️ **Updates** | Looks for a new version once a day; the green button at the top right installs it in one click and your settings stay |
 | 📦 **Move your settings** | **Settings → Move your settings → Export** puts colors, profiles, favorites, fan settings and the overlay in one file; **Import** on the new PC brings them back |
-| 🔔 **Notifications** | The bell at the top right keeps the last 20 messages for a week, so a warning that closed too fast can still be read; the red number counts unread warnings |
+| ⭐ **Your own page** | Star any box to keep it in **Favorites**, or build a page of your own: drag and resize boxes, reorder or hide menu entries |
+| 🧰 **Maker programs** | The Devices page tells when SteelSeries GG, Armoury Crate or MSI Center is in the way and fixes what it can |
+| ⏺️ **Instant Replay guard** (experimental) | A protected video (Netflix, Prime…) switches NVIDIA Instant Replay off; the app switches it back on afterwards |
+| 🔔 **Notifications** | The bell at the top right keeps the last 20 messages for a week, so a warning that closed too fast can still be read; the red number counts unread warnings. **Click one** and the app opens the page it's about and lights up the box |
 | 🐞 **Report a bug** | The bug icon at the top right sends what went wrong straight to the developer, with the hardware and recent logs if you want |
 | 🔒 **Private** | No account, no ads. Anonymous diagnostics you can read first and turn off any time ([Privacy](#privacy)) |
 
 ---
 
 ## Screenshots
+
+| Light | Smart fan | Case fan at 0 dB | Game sessions |
+|---|---|---|---|
+| ![Light](docs/screenshots/en/light.png) | ![Smart fan](docs/screenshots/en/fans-smart.png) | ![Case fan at 0 dB](docs/screenshots/en/case-fan-0db.png) | ![Game sessions](docs/screenshots/en/game-sessions.png) |
+
+| Plan to free space | Drives and games | Memory | Your own page |
+|---|---|---|---|
+| ![Plan to free space](docs/screenshots/en/disk.png) | ![Drives and games](docs/screenshots/en/disk-games.png) | ![Memory](docs/screenshots/en/memory.png) | ![Your own page](docs/screenshots/en/custom-page.png) |
 
 | Devices | Effects | Sensor effect (CPU load) | Profiles |
 |---|---|---|---|
@@ -220,6 +248,10 @@ animated effects on them are drawn frame by frame by the app and run while it's 
 GPU readings come from the NVIDIA driver; CPU load and clock and RAM use from Windows, on any PC. CPU temperatures
 (AMD Ryzen) and DDR5 module temperatures need PawnIO. FPS works with any game and needs administrator permission.
 
+The GPU's **hot spot** is the hottest point on the chip; the usual GPU temperature is an average, so under load the hot spot
+reads 10–20 °C more. On RTX 20–40 it comes from the driver. NVIDIA's driver doesn't give it on RTX 50: there it is read,
+read only, from the chip's own thermal sensors through PawnIO.
+
 <a name="ram-lighting"></a>
 
 ### RAM lighting
@@ -265,14 +297,17 @@ Without PawnIO the RAM is listed, but not written.
 The same PawnIO driver (its signed `LpcIO` module) lets the app reach the motherboard's fan chip: the NCT6687D on
 MSI boards, an NCT679x or NCT6701D on ASUS boards, an ITE IT868x / IT8696E on Gigabyte boards.
 
-1. Open **Fans → Motherboard fans**. This turns on the hardware sensors (the same helper and administrator permission
+1. Open **Fans → CPU fans** or **Fans → Case fans**. This turns on the hardware sensors (the same helper and administrator permission
    as the RAM).
-2. Pick a fan in the list on the right (CPU fan, pump or a case fan), then **Auto** (the BIOS curve), **Fixed** or
+2. Pick a fan in the list on the right, then **Auto** (the BIOS curve), **Fixed** or
    **Curve**, and which temperature its curve follows. Every fan keeps its own setting; one button copies it to all
    case fans.
 
 - The CPU fan never goes below 25 % and the pump below 50 %; if the CPU temperature can't be read, both run at 100 %.
-- A fan that reads 0 RPM for 5 seconds while the app drives it goes back to the BIOS until you change its setting.
+- A fan that reads 0 RPM for 5 seconds while the app drives it goes back to the BIOS until you change its setting (a
+  case fan resting at 0 dB doesn't count).
+- **Measure fan** on a case fan finds its lowest speed and whether it can stop and start again; only then can 0 dB be
+  turned on. The CPU fan and the pump are never stopped.
 - If the app quits, crashes or stops asking for 10 seconds, the fans go back to the BIOS. If the helper itself is
   killed, the next one puts them back before anything else.
 - A fan whose speed doesn't change is not PWM-controlled (3-pin, or on a hub). If **MSI Center**'s, **Armoury
@@ -283,14 +318,14 @@ MSI boards, an NCT679x or NCT6701D on ASUS boards, an ITE IT868x / IT8696E on Gi
 
 ## How to use it
 
-1. **Light**: under **Target device** pick **All** or the devices you want, then choose a color. It's applied at once.
+1. **Home** opens first and shows how the PC is doing. **Light**: under **Target device** pick **All** or the devices you want, then choose a color. It's applied at once.
 2. **Effects**: pick an animation and its speed. Software effects go to every selected device; hardware effects run
    on the graphics card itself.
 3. **Devices**: everything that was found, what can be controlled and why. **Set color** takes a device over,
    **Identify** flashes it, **Release** hands it back to its own software, **Rescan** looks again.
-4. **Fans → Graphics card**: **Auto**, **Fixed** or **Curve**, then **Enable**. Windows asks for administrator
+4. **Fans → Graphics card**: **Auto**, **Smart**, **Fixed** or **Curve**, then **Enable**. Windows asks for administrator
    permission once, because the NVIDIA driver only accepts fan speeds from an elevated process.
-   **Fans → Motherboard fans**: see [Motherboard fans](#motherboard-fans).
+   **Fans → CPU fans** and **Case fans**: see [Motherboard fans](#motherboard-fans).
 5. **Overlay**: turn on the **Sensor panel** or the **FPS panel**, pick readings, layout and spot.
    To place it by hand press **Move**, drag it to any screen and press **Done**.
 6. **Profiles**: save the current look under a name and bring it back with **Apply**.
@@ -399,10 +434,15 @@ No account, no ads. Two kinds of report go over the internet, both to the develo
   and, for devices with a maker-specific interface, that interface's type and report sizes) and the monitors (maker and
   model as the devices report them, never the names you gave them), which lights and fans the app could drive and the
   errors it got, the PawnIO version, and which other RGB, fan or monitoring tools are installed or running (from a
-  fixed list; no other program names). After a crash, the crash log. A random install ID ties one PC's
+  fixed list; no other program names). How the app is used: your menu layout and how often each page is opened (never
+  names you typed), and whether the memory clean and the Instant Replay guard are on, with counts only (browser
+  processes too: how many, and how many orphaned ones were closed; no program names). After a game,
+  its file name, when and how long it was played, its frame rates, temperatures and resolution (sent together once
+  when the app starts, never during a game). After a crash, the crash log. A random install ID ties one PC's
   reports together. Never sent: your name, user name, PC name, files or serial numbers; folder paths and e-mail
-  addresses in logs are blanked out. Your IP address is not stored. Reports are deleted after 180 days (crash and bug
-  reports after 400).
+  addresses in logs are blanked out. The memory page's list of programs, the command lines it reads to tell browser
+  processes apart, and what the Instant Replay guard reads stay on your PC. Your IP address is not stored. Reports are deleted after 180 days (crash and bug reports after 400, game
+  sessions after 730).
 - **Bug reports**, only when you press **Send** in the bug form (the bug icon at the top right). The contact field is
   optional, and **Include hardware details and recent logs** can be switched off. With it on, the report also lists
   your last steps in the app, so the bug can be retraced: the pages, buttons, switches and sliders you used (by their
@@ -472,14 +512,14 @@ oyunun üstünde canlı sensör ve FPS paneli. Bir yığın üretici programı y
 ## İndir
 
 **Önerilen: kurulum paketi.** Yukarıdaki yeşil **Download** düğmesi
-[`Rheadric-Lumen-v2.1.4-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-setup.exe)'yi
+[`Rheadric-Lumen-v2.2.0-alpha-setup.exe`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.2.0-alpha/Rheadric-Lumen-v2.2.0-alpha-setup.exe)'yi
 indirir. Çalıştırıp ilerle: yalnızca senin Windows kullanıcın için kurar (yönetici izni istemez),
 `%LOCALAPPDATA%\Programs\Rheadric Lumen`'e; Başlat menüsüne ekler, son sayfada masaüstü kısayolu önerir ve
 *Ayarlar → Uygulamalar*'a kaldırıcı koyar.
 
 **Kurmadan, taşınabilir:** program bu reponun içinde de duruyor: `RheadricLumen.exe` ve yanındaki üç DLL (çizim motoru:
 `libSkiaSharp.dll`, `libHarfBuzzSharp.dll`, `av_libglesv2.dll`). Bunları
-[`Rheadric-Lumen-v2.1.4-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.1.4-alpha/Rheadric-Lumen-v2.1.4-alpha-win64.zip) (~17.1 MB)
+[`Rheadric-Lumen-v2.2.0-alpha-win64.zip`](https://github.com/rheadricc/RheadricLumen/releases/download/v2.2.0-alpha/Rheadric-Lumen-v2.2.0-alpha-win64.zip) (~19.2 MB)
 olarak ya da sayfanın üstündeki yeşil **`<> Code`** düğmesi → **Download ZIP** ile al. **Zip'i çıkar** (sağ tık →
 *Tümünü Ayıkla…*), **Rheadric Lumen** klasörünü kalıcı bir yere taşı ve `RheadricLumen.exe`'ye çift tıkla. Dört dosyayı
 birlikte tut.
@@ -508,7 +548,7 @@ birlikte tut.
 | **Windows 10 ya da 11, 64 bit** | Gerekli. |
 | **Uygulamanın kendisi için başka bir şey gerekmez** | Kurulum yok, .NET yok, Visual C++ paketi yok: yerel bir Windows programı. |
 | **NVIDIA ekran kartı sürücüsü** | Ekran kartının ışığı, fanları ve GPU değerleri için. Güncel herhangi bir GeForce sürücüsü. |
-| **[PawnIO](https://pawnio.eu)** *(ücretsiz, imzalı sürücü, isteğe bağlı)* | Yalnızca **RAM ışığı**, **anakart fanları** ve **CPU / RAM sıcaklıkları** için. Gereken bilgisayarlarda uygulama ilk açılışta kurmayı önerir (ya da **Ayarlar → PawnIO sürücüsü**): resmi kurulumu geliştiricisinin GitHub'ından indirir ve önce doğrular. Elle: [PawnIO_setup.exe](https://github.com/namazso/PawnIO.Setup/releases/latest). OpenRGB ve LibreHardwareMonitor'ın da kullandığı sürücü. |
+| **[PawnIO](https://pawnio.eu)** *(ücretsiz, imzalı sürücü, isteğe bağlı)* | Yalnızca **RAM ışığı**, **anakart fanları**, **CPU / RAM sıcaklıkları** ve **RTX 50 kartların hotspot'u** için. Gereken bilgisayarlarda uygulama ilk açılışta kurmayı önerir (ya da **Ayarlar → PawnIO sürücüsü**): resmi kurulumu geliştiricisinin GitHub'ından indirir ve önce doğrular. Elle: [PawnIO_setup.exe](https://github.com/namazso/PawnIO.Setup/releases/latest). OpenRGB ve LibreHardwareMonitor'ın da kullandığı sürücü. |
 | **SteelSeries GG** *(isteğe bağlı)* | Yalnızca SteelSeries mouse ışığı için; açık olmalı. |
 | **Razer Synapse** *(isteğe bağlı)* | Yalnızca Razer ışığı için (Chroma bileşeni); açık olmalı. |
 
@@ -526,7 +566,10 @@ Windows her yardımcı başlarken sorar. Işık, profiller, efektler ve overlay 
 
 Bilgisayarın her parçası genelde kendi programıyla gelir: ekran kartının biri, klavyenin bir başkası, anakartın bir
 üçüncüsü, fanlar da BIOS'ta. Rheadric Lumen donanımla doğrudan konuşur ve hepsini tek pencereye toplar: cihazları seç,
-renk ya da efekt ver, fanları ayarla, oyundayken sensörlere göz at.
+renk ya da efekt ver, fanları ayarla, oyundayken sensörlere göz at. **Ana sayfa** ile açılır: sıcaklıklar, fan modu, disklerde kalan yer, son
+oyunun ve ışıklar; bakman gereken bir şey varsa en üstte yazar.
+
+*Deneysel* yazan bölümler yeni ve şimdilik az bilgisayarda denendi: nasıl gittiğini böcek simgesiyle yaz.
 
 ### Işık
 
@@ -544,15 +587,28 @@ renk ya da efekt ver, fanları ayarla, oyundayken sensörlere göz at.
 |---|---|
 | 🌀 **Ekran kartı fanları** | Otomatik (sürücü), Sabit % ya da sürükleyerek düzenlenen sıcaklık eğrisi; canlı RPM. **0 dB**: belirlediğin sıcaklığın altında fanlar sürücüye bırakılır, onları durdurabilen tek şey o |
 | 🌬️ **Anakart fanları** | CPU fanı, pompa ve her sistem fanı soketi **ayrı ayrı**: Otomatik (BIOS), Sabit % ya da CPU'yu, GPU'yu veya hangisi daha sıcaksa onu izleyen eğri. Bir fanın ayarını tek tuşla bütün kasa fanlarına kopyala; canlı RPM ve anakart sıcaklıkları |
-| 🛡️ **Önce güvenlik** | GPU 85 °C / CPU 95 °C üstünde ya da sıcaklık okunamazsa %100. Kasa fanı %20'nin, CPU fanı %25'in, pompa %50'nin altına inmez. 5 sn 0 RPM okuyan fan BIOS'a döner. Otomatik'i seçince, uygulamadan çıkınca ya da uygulama çökerse bütün fanlar sürücüye / BIOS'a döner |
+| 🧠 **Akıllı fan** (deneysel) | Oynadığın oyunlardan öğrenir, her birine ekran kartı ve işlemci fanı için kendi eğrisini verir. **Serin / Dengeli / Sessiz** ekran kartı, işlemci ve kasa fanlarını birlikte değiştirir; Ana sayfada durur |
+| 📏 **Kasa fanı ölçümü** (deneysel) | Her kasa fanının gerçekten dönebildiği en düşük hızı bulur. Durup kendiliğinden yeniden kalkabilen fan, belirlediğin sıcaklığın altında **0 dB**'de dinlenebilir |
+| 🛡️ **Önce güvenlik** | GPU 85 °C / CPU 95 °C üstünde ya da sıcaklık okunamazsa %100. Kasa fanı %20'nin (ölçülmüş fan kendi en düşük hızının), CPU fanı %25'in, pompa %50'nin altına inmez. 5 sn 0 RPM okuyan fan BIOS'a döner; 0 dB'de dinlenen fan hariç. Otomatik'i seçince, uygulamadan çıkınca ya da uygulama çökerse bütün fanlar sürücüye / BIOS'a döner |
 
 ### Sensörler ve overlay
 
 | | |
 |---|---|
-| 📈 **Telemetri** | GPU sıcaklığı, yükü, gücü, fanı, saat hızları ve VRAM; CPU yükü ve saat hızı, RAM kullanımı. CPU (AMD Ryzen) ve DDR5 sıcaklıkları, yalnızca okunur |
-| 🖥️ **Sensör paneli** | Oyunun ve her pencerenin üstünde bir panel: 15 değerden istediklerini seç; satır, sütun ya da yatay / dikey şerit; şeffaflık, arka plan, boyut. **Her monitörde:** ekranı haritadan seç, 8 sabit konumdan birini kullan ya da **sürükleyip** istediğin yere bırak; kenar boşluklarına ve ortaya yapışır. Tıklamalar arkasına geçer; sıcaklıklar sınıra yaklaşınca sarı / kırmızı olur. **Ctrl+Alt+O** gösterir ve gizler |
+| 📈 **Telemetri** | GPU sıcaklığı ve hotspot'u (RTX 20 ve sonrası), yükü, gücü, fanı, saat hızları ve VRAM; CPU yükü, saat hızı ve paket gücü, RAM kullanımı, ağ ve disk etkinliği. CPU (AMD Ryzen) ve DDR5 sıcaklıkları, yalnızca okunur |
+| 🏁 **Oyun oturumları** | En az 3 dakika oynadığın oyun bitince ortalama FPS'i, %1 düşüğü, en yüksek sıcaklıkları ve süresi saklanır; son 12'si Telemetri sayfasında |
+| 🎯 **FPS sınırı** (deneysel) | Oyun monitörünün gösterebildiğinden fazla kare üretiyorsa, uygulama yenileme hızının hemen altında bir sınır önerir ve o oyun için NVIDIA sürücüsüne yazar: daha az ısı, daha az ses |
+| 🖥️ **Sensör paneli** | Oyunun ve her pencerenin üstünde bir panel: 17 değerden istediklerini seç; satır, sütun ya da yatay / dikey şerit; şeffaflık, arka plan, boyut. **Her monitörde:** ekranı haritadan seç, 8 sabit konumdan birini kullan ya da **sürükleyip** istediğin yere bırak; kenar boşluklarına ve ortaya yapışır. Tıklamalar arkasına geçer; sıcaklıklar sınıra yaklaşınca sarı / kırmızı olur. **Ctrl+Alt+O** gösterir ve gizler |
 | 🎮 **FPS** | Öndeki oyunun FPS'i, %1 düşük ve kare süresi; PresentMon'un kullandığı Windows olaylarından okunur. Sensör paneline ekle ya da kendi konumu ve görünümü olan ayrı bir **FPS paneli** olarak göster |
+
+### Disk ve bellek
+
+| | |
+|---|---|
+| 💽 **Yer açma planı** | Ne kadar yer açılabileceğini kalem kalem toplar: sıkıştırılabilecek oyunlar, önbellekler, İndirilenler'de kalanlar, aylardır açmadığın oyunlar. Harita diski neyin doldurduğunu gösterir. Tarama yalnız okur; sen onaylamadan hiçbir şey silinmez |
+| 🗜️ **Oyunları sıkıştırma** (deneysel) | Oyunu Windows'un kendi sıkıştırmasıyla, hiçbir şey silmeden küçültür: aynı yerden açılır, istediğin an geri alınır. İşin biten oyunu başlatıcısından kaldırabilirsin; Lumen ardından oyunun geride bıraktıklarını (günlükler, önbellek, kayıt defterindeki ayarlar) listeler, işaretlediklerini temizler. Kayıtlarının olabileceği klasörler asla kendiliğinden işaretlenmez |
+| 🧹 **Güvenli temizlik** | Windows'un ve programların kendiliğinden yeniden oluşturduğu önbellekleri boşaltır; kullanımdaki dosyalar atlanır, silinen her dosya kayda yazılır |
+| 🧮 **Bellek** | Arka plandaki programların tutup kullanmadığı belleği geri verir; tarayıcıların ve web uygulamalarının ne kadar yer tuttuğunu gösterir |
 
 ### Günlük kullanım
 
@@ -562,7 +618,10 @@ renk ya da efekt ver, fanları ayarla, oyundayken sensörlere göz at.
 | 🌍 **English / Türkçe** | İlk kurulumda İngilizce açılır; **Ayarlar → Dil** bütün arayüzü, tepsi menüsü ve overlay dahil, anında değiştirir |
 | ⬇️ **Güncellemeler** | Günde bir kez yeni sürüme bakar; sağ üstteki yeşil düğme tek tıkla kurar, ayarların kalır |
 | 📦 **Ayarlarını taşı** | **Ayarlar → Ayarlarını taşı → Dışa aktar** renkleri, profilleri, favorileri, fan ayarlarını ve overlay'i tek dosyaya koyar; yeni bilgisayarda **İçe aktar** hepsini geri getirir |
-| 🔔 **Bildirimler** | Sağ üstteki zil son 20 bildirimi bir hafta tutar; çabuk kapanan bir uyarıyı sonradan okuyabilirsin, kırmızı sayı okunmamış uyarıları gösterir |
+| ⭐ **Kendi sayfan** | Bir kutuya yıldız ver, **Favoriler**'de dursun; ya da kendi sayfanı kur: kutuları sürükle, boyutlandır, menüyü sırala ya da gizle |
+| 🧰 **Üretici programları** | Cihazlar sayfası SteelSeries GG, Armoury Crate ya da MSI Center araya girdiğinde söyler, düzeltebildiğini düzeltir |
+| ⏺️ **Instant Replay koruması** (deneysel) | Korumalı bir video (Netflix, Prime…) NVIDIA Instant Replay'i kapatır; uygulama sonra yeniden açar |
+| 🔔 **Bildirimler** | Sağ üstteki zil son 20 bildirimi bir hafta tutar; çabuk kapanan bir uyarıyı sonradan okuyabilirsin, kırmızı sayı okunmamış uyarıları gösterir. **Birine tıkla:** uygulama ilgili sayfayı açar ve kutuyu parlatarak gösterir |
 | 🐞 **Hata bildir** | Sağ üstteki böcek simgesi neyin ters gittiğini doğrudan geliştiriciye gönderir; istersen donanım bilgisi ve son kayıtlarla |
 | 🔒 **Gizli** | Hesap yok, reklam yok. Önce okuyabileceğin, istediğin zaman kapatabileceğin anonim tanılama ([Gizlilik](#tr-gizlilik)) |
 
@@ -571,6 +630,14 @@ renk ya da efekt ver, fanları ayarla, oyundayken sensörlere göz at.
 <a name="tr-ekran"></a>
 
 ## Ekran görüntüleri
+
+| Ana sayfa | Akıllı fan | Kasa fanı 0 dB'de | Oyun oturumları |
+|---|---|---|---|
+| ![Ana sayfa](docs/screenshots/tr/home.png) | ![Akıllı fan](docs/screenshots/tr/fans-smart.png) | ![Kasa fanı 0 dB'de](docs/screenshots/tr/case-fan-0db.png) | ![Oyun oturumları](docs/screenshots/tr/game-sessions.png) |
+
+| Yer açma planı | Diskteki oyunlar | Bellek | Kendi sayfan |
+|---|---|---|---|
+| ![Yer açma planı](docs/screenshots/tr/disk.png) | ![Diskteki oyunlar](docs/screenshots/tr/disk-games.png) | ![Bellek](docs/screenshots/tr/memory.png) | ![Kendi sayfan](docs/screenshots/tr/custom-page.png) |
 
 | Cihazlar | Efektler | Sensör efekti (CPU yükü) | Profiller |
 |---|---|---|---|
@@ -665,6 +732,10 @@ efektler uygulama tarafından kare kare çizilir ve uygulama açıkken çalış�
 GPU değerleri NVIDIA sürücüsünden; CPU yükü, saat hızı ve RAM kullanımı Windows'tan gelir, her bilgisayarda çalışır.
 CPU (AMD Ryzen) ve DDR5 modül sıcaklıkları PawnIO ister. FPS her oyunda çalışır ve yönetici izni ister.
 
+GPU'nun **hotspot**'u çipin en sıcak noktasıdır; bilinen GPU sıcaklığı ortalamadır, bu yüzden yük altında hotspot 10–20 °C
+daha yüksek okunur. RTX 20–40'ta sürücüden gelir. RTX 50'de NVIDIA sürücüsü bu değeri vermiyor: orada çipin kendi ısı
+sensörlerinden, PawnIO ile, yalnızca okunur.
+
 <a name="tr-ram"></a>
 
 ### RAM ışığı
@@ -709,13 +780,16 @@ PawnIO yoksa RAM listelenir ama ona yazılmaz.
 Aynı PawnIO sürücüsü (imzalı `LpcIO` modülü) uygulamanın anakartın fan çipine ulaşmasını sağlar: MSI kartlarda
 NCT6687D, ASUS kartlarda NCT679x ya da NCT6701D, Gigabyte kartlarda ITE IT868x / IT8696E.
 
-1. **Fanlar → Anakart fanları**'nı aç. Bu, donanım sensörlerini açar (RAM'le aynı yardımcı ve aynı yönetici izni).
-2. Sağdaki listeden bir fan seç (CPU fanı, pompa ya da bir kasa fanı), sonra **Otomatik** (BIOS eğrisi), **Sabit** ya
+1. **Fanlar → İşlemci fanları**'nı ya da **Kasa fanları**'nı aç. Bu, donanım sensörlerini açar (RAM'le aynı yardımcı ve aynı yönetici izni).
+2. Sağdaki listeden bir fan seç, sonra **Otomatik** (BIOS eğrisi), **Sabit** ya
    da **Eğri** ve eğrinin hangi sıcaklığı izleyeceği. Her fan kendi ayarını tutar; tek düğme bunu bütün kasa
    fanlarına kopyalar.
 
 - CPU fanı %25'in, pompa %50'nin altına inmez; CPU sıcaklığı okunamazsa ikisi de %100 çalışır.
-- Uygulama sürerken 5 saniye 0 RPM okuyan fan, sen ayarını değiştirene kadar BIOS'a döner.
+- Uygulama sürerken 5 saniye 0 RPM okuyan fan, sen ayarını değiştirene kadar BIOS'a döner (0 dB'de dinlenen kasa fanı
+  sayılmaz).
+- Kasa fanındaki **Fanı ölç**, en düşük hızını ve durup yeniden kalkabildiğini bulur; 0 dB ancak ondan sonra açılabilir. CPU
+  fanı ve pompa hiç durdurulmaz.
 - Uygulama kapanır, çöker ya da 10 saniye boyunca istekte bulunmazsa fanlar BIOS'a döner. Yardımcının kendisi
   öldürülürse bir sonraki, her şeyden önce onları geri verir.
 - Hızı değişmeyen fan PWM kontrollü değildir (3 pinli ya da bir hub üzerinde). **MSI Center**'ın, **Armoury
@@ -728,14 +802,14 @@ NCT6687D, ASUS kartlarda NCT679x ya da NCT6701D, Gigabyte kartlarda ITE IT868x /
 
 ## Kullanım
 
-1. **Işık**: **Hedef cihaz**'da **Tümü**'nü ya da istediğin cihazları seç, sonra bir renk seç. Hemen uygulanır.
+1. **Ana sayfa** ilk açılan yerdir, bilgisayarının durumunu gösterir. **Işık**: **Hedef cihaz**'da **Tümü**'nü ya da istediğin cihazları seç, sonra bir renk seç. Hemen uygulanır.
 2. **Efektler**: bir animasyon ve hızını seç. Yazılım efektleri seçili bütün cihazlara gider; donanım efektleri
    ekran kartının kendisinde çalışır.
 3. **Cihazlar**: bulunan her şey, neyin kontrol edilebildiği ve neden. **Renk ver** cihazı devralır, **Tanımla** onu
    yakıp söndürür, **Bırak** kendi programına geri verir, **Yeniden tara** baştan arar.
-4. **Fanlar → Ekran kartı**: **Otomatik**, **Sabit** ya da **Eğri**, sonra **Etkinleştir**. Windows bir kez yönetici izni
+4. **Fanlar → Ekran kartı**: **Otomatik**, **Akıllı**, **Sabit** ya da **Eğri**, sonra **Etkinleştir**. Windows bir kez yönetici izni
    ister, çünkü NVIDIA sürücüsü fan hızını yalnızca yetkili bir süreçten kabul eder.
-   **Fanlar → Anakart fanları**: bkz. [Anakart fanları](#tr-anakart-fanlari).
+   **Fanlar → İşlemci fanları** ve **Kasa fanları**: bkz. [Anakart fanları](#tr-anakart-fanlari).
 5. **Overlay**: **Sensör paneli**'ni ya da **FPS paneli**'ni aç; değerleri, düzeni ve konumu seç. Elle yerleştirmek
    için **Taşı**'ya bas, istediğin ekrana sürükle ve **Bitti** de.
 6. **Profiller**: o anki görünümü bir adla kaydet, **Uygula** ile geri getir.
@@ -852,10 +926,15 @@ Hesap yok, reklam yok. İnternete iki tür rapor gider, ikisi de geliştiricinin
   kulaklık, oyun kolu ve diğer USB / Bluetooth cihazları (firmware revizyonlarıyla; üreticiye özel arabirimi olanlarda
   o arabirimin türü ve rapor boyutları) ile monitörler (cihazların bildirdiği marka ve model; senin verdiğin adlar asla),
   uygulamanın hangi ışıkları ve fanları sürebildiği ve aldığı hatalar, PawnIO sürümü, kurulu ya da çalışan diğer RGB,
-  fan ya da izleme araçları (sabit bir listeden; başka program adı gitmez). Bir kilitlenmeden sonra kilitlenme kaydı. Rastgele bir kurulum kimliği aynı
+  fan ya da izleme araçları (sabit bir listeden; başka program adı gitmez). Uygulamanın kullanımı: menü düzenin ve hangi
+  sayfanın kaç kez açıldığı (yazdığın adlar asla), bellek temizliği ve Instant Replay koruması açık mı (yalnız sayılar;
+  tarayıcı süreçleri de: kaç tane ve kaç sahipsiz süreç kapatıldı, program adı yok).
+  Bir oyundan sonra oyunun dosya adı, ne zaman ve ne kadar oynandığı, FPS'i, sıcaklıkları ve çözünürlüğü (uygulama
+  açılınca toplu ve bir kez; oyun sırasında asla). Bir kilitlenmeden sonra kilitlenme kaydı. Rastgele bir kurulum kimliği aynı
   bilgisayarın raporlarını birbirine bağlar. Asla gönderilmez: adın, kullanıcı adın, bilgisayar adın, dosyaların, seri
-  numaraları; kayıtlardaki klasör yolları ve e-posta adresleri silinir. IP adresin kaydedilmez. Raporlar 180 gün sonra
-  silinir (kilitlenme ve hata bildirimleri 400 gün sonra).
+  numaraları; kayıtlardaki klasör yolları ve e-posta adresleri silinir. Bellek sayfasındaki program listesi, tarayıcı
+  süreçlerini ayırmak için okunan komut satırları ve Instant Replay korumasının okudukları bilgisayarında kalır. IP adresin kaydedilmez. Raporlar 180 gün sonra silinir
+  (kilitlenme ve hata bildirimleri 400, oyun oturumları 730 gün sonra).
 - **Hata bildirimleri**, yalnızca hata formunda (sağ üstteki böcek simgesi) **Gönder**'e bastığında. İletişim alanı
   isteğe bağlıdır, **Donanım bilgisini ve son kayıtları ekle** kapatılabilir. Açıkken rapor, hatanın adım adım
   izlenebilmesi için uygulamadaki son adımlarını da içerir: kullandığın sayfalar, düğmeler, anahtarlar ve kaydırıcılar

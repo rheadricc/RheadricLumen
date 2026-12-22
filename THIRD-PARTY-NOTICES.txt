@@ -1,4 +1,4 @@
-RHEADRIC LUMEN 2.1.4-alpha - THIRD-PARTY NOTICES
+RHEADRIC LUMEN 2.2.0-alpha - THIRD-PARTY NOTICES
 ==================================================
 
 RheadricLumen.exe is a Native AOT build: the .NET runtime and the libraries below are compiled
@@ -25,18 +25,22 @@ Included in this download
   - LpcIO.bin, PawnIO module for Super I/O        GNU LGPL 2.1           namazso and PawnIO.Modules contributors
     chips (motherboard fans and temperatures),
     embedded in RheadricLumen.exe
+  - Nvidia.bin, PawnIO module for NVIDIA cards    GNU LGPL 2.1 or later  CapFrameX, Blacktempel and PawnIO.Modules
+    (hot spot of the RTX 50 series, read-only),                          contributors
+    embedded in RheadricLumen.exe
 
 The PawnIO modules are included unmodified, as released by their authors. Their source code is available at
-https://github.com/namazso/PawnIO.Modules (files SmbusPIIX4.p, SmbusI801.p, AMDFamily17.p and LpcIO.p, release 0.2.11). They
-run inside the PawnIO driver, which is not part of this download: you install it yourself from https://pawnio.eu if
-you want RAM lighting, CPU / RAM temperatures or case fan control.
+https://github.com/namazso/PawnIO.Modules (files SmbusPIIX4.p, SmbusI801.p, AMDFamily17.p, LpcIO.p and
+Nvidia.p, release 0.2.11). They run inside the PawnIO driver, which is not part of this download: you install it yourself from https://pawnio.eu if
+you want RAM lighting, CPU / RAM temperatures, the hot spot of an RTX 50 card or case fan control.
 The program loads that driver's PawnIOLib.dll from the driver's own install folder.
 
 The program calls, without redistributing them, components that are already on your PC:
   - NVIDIA driver libraries nvapi64.dll and nvml.dll (lighting I2C bus, fan status, telemetry)
   - Windows HID, SetupAPI and firmware-table APIs
   - SteelSeries GG's local GameSense server, when SteelSeries GG is installed and running
-  - the PawnIO driver, when it is installed (RAM lighting, CPU and RAM temperatures, case fans)
+  - the PawnIO driver, when it is installed (RAM lighting, CPU and RAM temperatures, RTX 50 hot
+    spot, case fans)
 
 Hardware protocol reference, no source code included: the GALAX V2 RGB register map, the ASUS Aura
 keyboard direct-mode packets and LED order, the MSI Mystic Light 185-byte feature report layout, the
@@ -116,7 +120,7 @@ ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
 
-PawnIO modules SmbusPIIX4.bin, SmbusI801.bin, AMDFamily17.bin and LpcIO.bin - GNU Lesser General Public License 2.1
+PawnIO modules SmbusPIIX4.bin, SmbusI801.bin, AMDFamily17.bin, LpcIO.bin and Nvidia.bin - GNU Lesser General Public License 2.1
 --------------------------------------------------
 
 GNU LESSER GENERAL PUBLIC LICENSE

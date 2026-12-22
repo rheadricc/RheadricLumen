@@ -34,7 +34,7 @@ DESCRIPTION_LIMIT = 4096  # one embed's description
 TOTAL_LIMIT = 6000  # all embeds of one message together
 CARD_TEXT_LIMIT = 3800  # all text of a components message (Discord: 4000)
 COMPONENTS_V2 = 1 << 15
-SCREENSHOTS = ["light", "board-fans", "effects", "telemetry"]  # docs/screenshots/<lang>/<name>.png in the release
+SCREENSHOTS = ["home", "fans-smart", "disk", "game-sessions"]  # docs/screenshots/<lang>/<name>.png in the release
 WEBHOOK_PREFIXES = tuple(f"https://{host}/api/webhooks/" for host in
                          ("discord.com", "discordapp.com", "ptb.discord.com", "canary.discord.com"))
 
@@ -44,13 +44,13 @@ TEXT = {
            "update": "Uygulama açıksa sağ üstteki yeşil indirme düğmesiyle tek tıkla güncellenir.",
            "early": "Erken erişim sürümü yayında.", "out": "Yeni sürüm yayında.", "news": "Yenilikler",
            "b_setup": "Kurulumu indir", "b_zip": "Taşınabilir zip", "b_notes": "Tüm notlar",
-           "shots": {"light": "Işık", "board-fans": "Kasa fanları", "effects": "Efektler", "telemetry": "Telemetri"}},
+           "shots": {"home": "Ana sayfa", "fans-smart": "Akıllı fan", "disk": "Yer açma planı", "game-sessions": "Oyun oturumları"}},
     "en": {"title": "{name}: what's new", "download": "**Download:** {links}", "setup": "Setup (setup.exe)",
            "zip": "Portable zip", "more": "[Full notes on GitHub]({url})",
            "update": "If the app is open, the green download button at the top right updates it in one click.",
            "early": "An early-access version is out.", "out": "A new version is out.", "news": "What's new",
            "b_setup": "Download the setup", "b_zip": "Portable zip", "b_notes": "Full notes",
-           "shots": {"light": "Light", "board-fans": "Case fans", "effects": "Effects", "telemetry": "Telemetry"}},
+           "shots": {"home": "Home", "fans-smart": "Smart fan", "disk": "Plan to free space", "game-sessions": "Game sessions"}},
 }
 
 
