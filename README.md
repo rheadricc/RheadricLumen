@@ -423,33 +423,44 @@ Start SteelSeries GG first, then press **Rescan** on the Devices page.
 
 ## Privacy
 
-No account, no ads. Two kinds of report go over the internet, both to the developer's own server
-(a Cloudflare Worker), so that support for more hardware can be added and bugs found:
+No account, no ads. Diagnostics (with a short request at each start) and bug reports go over the internet, both to the
+developer's own server (a Cloudflare Worker), so that support for more hardware can be added and bugs found:
 
-- **Anonymous diagnostics.** About once a day while the app runs: Windows version, processor (and its generation),
+- **Anonymous diagnostics.** About once a day while the app runs, and once after an update: Windows version, processor (and its generation),
   the PC's maker, model and type (desktop, laptop, …) as its firmware names them, motherboard and its revision, BIOS
   version, the chipset's SMBus and LPC controllers, graphics cards, RAM modules (maker, part number, type, size, speed;
   and, once you've handed the RAM to the app, which lighting controller it found on them or why it turned one down),
   the keyboards, mice, headsets, controllers and other USB / Bluetooth devices plugged in (with their firmware revision
   and, for devices with a maker-specific interface, that interface's type and report sizes) and the monitors (maker and
   model as the devices report them, never the names you gave them), which lights and fans the app could drive and the
-  errors it got, the PawnIO version, and which other RGB, fan or monitoring tools are installed or running (from a
+  errors it got, the fans' current speed and mode and the result of the case fan measurement, how the app starts with
+  Windows and whether Windows' administrator prompt (UAC) is on, the PawnIO version, and which other RGB, fan or monitoring tools are installed or running (from a
   fixed list; no other program names). How the app is used: your menu layout and how often each page is opened (never
   names you typed), and whether the memory clean and the Instant Replay guard are on, with counts only (browser
-  processes too: how many, and how many orphaned ones were closed; no program names). After a game,
-  its file name, when and how long it was played, its frame rates, temperatures and resolution (sent together once
-  when the app starts, never during a game). After a crash, the crash log. A random install ID ties one PC's
-  reports together. Never sent: your name, user name, PC name, files or serial numbers; folder paths and e-mail
+  processes too: how many, and how many orphaned ones were closed; no program names). Also as numbers and fixed ids only: what the smart
+  fan learned about the graphics card's and processor's cooling, on how many games the frame cap is used, how many disk
+  scans, cleanups, game compressions and game uninstalls ran and how many MB they freed (no file or game names), the last
+  7 days' total network and disk traffic, and which makers' services were turned off and how the maker program check went.
+  After a game, its file name and product name, when and how long it was played, its frame rates, temperatures and
+  resolution, the monitor's refresh rate, the processor's power, the fan speed and mode and the frame cap (sent together
+  once when the app starts, never during a game). A program that runs full screen or loads the graphics card for a while
+  counts as a game, so now and then the name of a program that isn't one may go this way. After a crash, the crash log. A random install ID ties one PC's
+  reports together. Never sent: your name, user name, PC name, files (but for the game's file name above) or serial numbers; folder paths and e-mail
   addresses in logs are blanked out. The memory page's list of programs, the command lines it reads to tell browser
   processes apart, and what the Instant Replay guard reads stay on your PC. Your IP address is not stored. Reports are deleted after 180 days (crash and bug reports after 400, game
   sessions after 730).
+- **App starts and comparison with other PCs**, only with diagnostics on: a few minutes after the app starts, and every 12
+  hours while it stays open, it sends the install ID, the app version, the graphics card's and processor's model and their
+  cooling value. The server keeps how many times the app started that day and the first and last time (180 days). The
+  answer is the spread of at least 5 other PCs with the same model, never one PC's value; yours joins that spread.
 - **Bug reports**, only when you press **Send** in the bug form (the bug icon at the top right). The contact field is
   optional, and **Include hardware details and recent logs** can be switched off. With it on, the report also lists
   your last steps in the app, so the bug can be retraced: the pages, buttons, switches and sliders you used (by their
   names on screen) and the messages the app showed, never anything you typed. They are kept in memory only, and
   **Show what's sent** in the form shows them before anything goes.
 
-On first start the app explains this and asks: **No thanks** sends nothing and asks once more after 30 days.
+On first start the app shows a short summary and asks: **No thanks** sends nothing; it asks again after 7 days, then every
+30 days.
 **Settings → Diagnostics and bug reports** turns it on or off any time, and **Show what's sent** shows the report
 exactly as it would go.
 
@@ -916,33 +927,43 @@ kapanana kadar son renklerini korur.
 
 ## Gizlilik
 
-Hesap yok, reklam yok. İnternete iki tür rapor gider, ikisi de geliştiricinin kendi sunucusuna
-(bir Cloudflare Worker); amaç daha çok donanımı desteklemek ve hataları bulmak:
+Hesap yok, reklam yok. İnternete tanılama (her açılıştaki kısa istekle birlikte) ve hata bildirimleri gider, ikisi de
+geliştiricinin kendi sunucusuna (bir Cloudflare Worker); amaç daha çok donanımı desteklemek ve hataları bulmak:
 
-- **Anonim tanılama.** Uygulama açıkken günde bir kez kadar: Windows sürümü, işlemci (ve nesli), bilgisayarın
+- **Anonim tanılama.** Uygulama açıkken günde bir kez kadar, bir de her güncellemeden sonra: Windows sürümü, işlemci (ve nesli), bilgisayarın
   firmware'inin bildirdiği marka, model ve tip (masaüstü, dizüstü, …), anakart ve revizyonu, BIOS sürümü, yonga setinin
   SMBus ve LPC denetleyicileri, ekran kartları, RAM modülleri (marka, parça numarası, tip, boyut, hız; RAM'i uygulamaya
   verdiysen üzerlerinde hangi ışık denetleyicisini bulduğu ya da birini neden reddettiği), takılı klavye, mouse,
   kulaklık, oyun kolu ve diğer USB / Bluetooth cihazları (firmware revizyonlarıyla; üreticiye özel arabirimi olanlarda
   o arabirimin türü ve rapor boyutları) ile monitörler (cihazların bildirdiği marka ve model; senin verdiğin adlar asla),
-  uygulamanın hangi ışıkları ve fanları sürebildiği ve aldığı hatalar, PawnIO sürümü, kurulu ya da çalışan diğer RGB,
+  uygulamanın hangi ışıkları ve fanları sürebildiği ve aldığı hatalar, fanların o anki hızı ve modu, kasa fanı ölçümünün
+  sonucu, uygulamanın Windows'la nasıl başladığı ve Windows'un yönetici onayı penceresinin (UAC) açık olup olmadığı, PawnIO sürümü, kurulu ya da çalışan diğer RGB,
   fan ya da izleme araçları (sabit bir listeden; başka program adı gitmez). Uygulamanın kullanımı: menü düzenin ve hangi
   sayfanın kaç kez açıldığı (yazdığın adlar asla), bellek temizliği ve Instant Replay koruması açık mı (yalnız sayılar;
   tarayıcı süreçleri de: kaç tane ve kaç sahipsiz süreç kapatıldı, program adı yok).
-  Bir oyundan sonra oyunun dosya adı, ne zaman ve ne kadar oynandığı, FPS'i, sıcaklıkları ve çözünürlüğü (uygulama
-  açılınca toplu ve bir kez; oyun sırasında asla). Bir kilitlenmeden sonra kilitlenme kaydı. Rastgele bir kurulum kimliği aynı
-  bilgisayarın raporlarını birbirine bağlar. Asla gönderilmez: adın, kullanıcı adın, bilgisayar adın, dosyaların, seri
+  Yine yalnız sayı ve sabit kimlik olarak: akıllı fanın ekran kartının ve işlemcinin soğutması hakkında öğrendikleri, FPS sınırının kaç oyunda
+  kullanıldığı, kaç disk taraması, temizlik, oyun sıkıştırma ve oyun kaldırma yapıldığı ve kaç MB açıldığı (dosya ve oyun adı
+  yok), son 7 günün toplam ağ ve disk trafiği, hangi üretici hizmetlerinin kapatıldığı ve üretici programı kontrolünün sonucu.
+  Bir oyundan sonra oyunun dosya adı ve ürün adı, ne zaman ve ne kadar oynandığı, FPS'i, sıcaklıkları ve çözünürlüğü,
+  monitörün yenileme hızı, işlemcinin gücü, fanın hızı ve modu, FPS sınırı (uygulama açılınca toplu ve bir kez; oyun
+  sırasında asla). Uzun süre tam ekran çalışan ya da ekran kartını yoran program oyun sayılır; nadiren oyun olmayan bir
+  programın adı da bu yolla gidebilir. Bir kilitlenmeden sonra kilitlenme kaydı. Rastgele bir kurulum kimliği aynı
+  bilgisayarın raporlarını birbirine bağlar. Asla gönderilmez: adın, kullanıcı adın, bilgisayar adın, dosyaların (yukarıdaki oyunun dosya adı hariç), seri
   numaraları; kayıtlardaki klasör yolları ve e-posta adresleri silinir. Bellek sayfasındaki program listesi, tarayıcı
   süreçlerini ayırmak için okunan komut satırları ve Instant Replay korumasının okudukları bilgisayarında kalır. IP adresin kaydedilmez. Raporlar 180 gün sonra silinir
   (kilitlenme ve hata bildirimleri 400, oyun oturumları 730 gün sonra).
+- **Açılış kaydı ve diğer PC'lerle kıyas**, yalnızca tanılama açıksa: uygulama açıldıktan birkaç dakika sonra ve açık
+  kaldıkça 12 saatte bir kurulum kimliğini, uygulama sürümünü, ekran kartının ve işlemcinin modelini ve soğutma değerini
+  gönderir. Sunucu o gün kaç kez açıldığını ve ilk/son saatini tutar (180 gün). Cevap, aynı modeldeki en az 5 başka
+  bilgisayarın toplu dağılımıdır, asla tek bir bilgisayarın değeri değil; seninki de o dağılıma katılır.
 - **Hata bildirimleri**, yalnızca hata formunda (sağ üstteki böcek simgesi) **Gönder**'e bastığında. İletişim alanı
   isteğe bağlıdır, **Donanım bilgisini ve son kayıtları ekle** kapatılabilir. Açıkken rapor, hatanın adım adım
   izlenebilmesi için uygulamadaki son adımlarını da içerir: kullandığın sayfalar, düğmeler, anahtarlar ve kaydırıcılar
   (ekrandaki adlarıyla) ve uygulamanın gösterdiği mesajlar; yazdığın hiçbir şey değil. Bunlar yalnızca bellekte tutulur,
   formdaki **Gönderilecekleri göster** hepsini gitmeden önce gösterir.
 
-İlk açılışta uygulama bunu anlatıp sorar: **İstemiyorum** dersen hiçbir şey gönderilmez, 30 gün sonra bir kez daha
-sorulur. **Ayarlar → Tanılama ve hata bildirimi** istediğin zaman açar ya da kapatır; **Gönderilecekleri göster** raporu
+İlk açılışta uygulama kısa bir özet gösterip sorar: **İstemiyorum** dersen hiçbir şey gönderilmez; 7 gün sonra, ardından 30
+günde bir yeniden sorulur. **Ayarlar → Tanılama ve hata bildirimi** istediğin zaman açar ya da kapatır; **Gönderilecekleri göster** raporu
 gideceği hâliyle gösterir.
 
 | İlk açılış | Hata bildir |
